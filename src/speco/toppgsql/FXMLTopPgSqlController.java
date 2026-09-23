@@ -146,7 +146,12 @@ public class FXMLTopPgSqlController implements Initializable, Runnable {
         timeline = new Timeline(new KeyFrame(Duration.seconds(sec), event -> {
             actualizarGrafico();
         }));
-
+        // En el método initialize() de tu controlador JavaFX:
+        timeout.textProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null && !newValue.trim().isEmpty()) {
+                configurarOActualizarTimer();
+            }
+        });
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
         if (t == null) {
@@ -156,6 +161,31 @@ public class FXMLTopPgSqlController implements Initializable, Runnable {
         // TODO
     }
 
+
+    private void configurarOActualizarTimer() {
+        try {
+            // 1. Obtener el nuevo valor del campo de texto
+            int sec = Integer.parseInt(timeout.getText());
+
+            // 2. Si el timeline ya existe y está ejecutándose, lo detenemos
+            if (timeline != null) {
+                timeline.stop();
+            }
+
+            // 3. Recreamos el Timeline con el nuevo intervalo
+            timeline = new Timeline(new KeyFrame(Duration.seconds(sec), event -> {
+                actualizarGrafico();
+            }));
+
+            // 4. Se define ciclo infinito para que se repita periódicamente y se inicia
+            timeline.setCycleCount(Timeline.INDEFINITE);
+            timeline.play();
+
+        } catch (NumberFormatException e) {
+            // Manejo de error por si el campo timeout no contiene un entero válido
+            System.err.println("El valor de timeout no es un número entero válido: " + timeout.getText());
+        }
+    }
     private void buscarActividades() {
         try {
             PgBases pgBases = baseId.getSelectionModel().getSelectedItem();
@@ -285,7 +315,8 @@ public class FXMLTopPgSqlController implements Initializable, Runnable {
         PgBases pgBases = baseId.getSelectionModel().getSelectedItem();
         mostrarExplain(pgBases.getNombre(),modelPg);
     }
-      @FXML
+    
+    @FXML
     void handlerLock(ActionEvent event){
         
         PgBases pgBases = baseId.getSelectionModel().getSelectedItem();

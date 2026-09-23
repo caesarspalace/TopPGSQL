@@ -2,21 +2,6 @@
 <project-private xmlns="http://www.netbeans.org/ns/project-private/1">
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
-        <group>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLExplainHistory.fxml</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLExplainController.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLExplain.fxml</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLTopPGSQL.fxml</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLTopPgSqlController.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/om/VLockRecursive.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLActivityHistory.fxml</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLLock.fxml</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLLockController.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/om/ModelVLockRecursive.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/om/VIndexAdvisor.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/om/ModelIndexAdvisor.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLIndexAdvisorController.java</file>
-            <file>file:/home/tuxedo/projectos/TopPGSQL/src/speco/toppgsql/FXMLIndexAdvisor.fxml</file>
-        </group>
+        <group/>
     </open-files>
 </project-private>
