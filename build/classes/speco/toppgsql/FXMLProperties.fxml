@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="12.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="speco.toppgsql.FXMLPropertiesController">
+    <padding>
+        <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+    </padding>
+
+    <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Configuración de Conexiones (.properties)" />
+    <Separator />
+
+    <!-- Parámetros Globales -->
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+            <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="180.0" />
+        </columnConstraints>
+
+        <Label text="Pool (Conexiones):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtPool" promptText="2" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Max Conexiones:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+        <TextField fx:id="txtMaxConexiones" promptText="2" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+        <Label text="Latido (seg):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtLatido" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        
+    </GridPane>
+
+    <Separator />
+
+    <!-- Selector de Base de Datos (Conexión _1, _2, ...) -->
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label style="-fx-font-weight: bold;" text="Instancia de Base de Datos:" />
+        <ComboBox fx:id="cmbConexionIndex" prefWidth="160.0" />
+        <Button onAction="#handleAgregarConexion" text="+ Nueva Instancia" />
+    </HBox>
+
+    <!-- Campos de la Conexión Seleccionada -->
+    <GridPane hgap="10.0" vgap="8.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="130.0" prefWidth="140.0" />
+            <ColumnConstraints hgrow="ALWAYS" minWidth="280.0" />
+        </columnConstraints>
+
+        <Label text="Nombre (nombre_N):" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="txtNombre" promptText="ej. test / vasto" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="RDBMS (rdbms_N):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <TextField fx:id="txtRdbms" promptText="postgres" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Driver (driver_N):" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <TextField fx:id="txtDriver" promptText="org.postgresql.Driver" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="URL JDBC (url_N):" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <TextField fx:id="txtUrl" promptText="jdbc:postgresql://localhost:5432/postgres" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Usuario (user_N):" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <TextField fx:id="txtUser" promptText="postgres" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Password (password_N):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+        <PasswordField fx:id="txtPassword" promptText="Clave cifrada o texto plano" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+    </GridPane>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <padding>
+            <Insets top="8.0" />
+        </padding>
+        <Label fx:id="lblEstado" maxWidth="Infinity" HBox.hgrow="ALWAYS" />
+        <Button fx:id="btnGuardar" onAction="#handleGuardar" style="-fx-font-weight: bold;" text="Guardar Properties" />
+    </HBox>
+</VBox>

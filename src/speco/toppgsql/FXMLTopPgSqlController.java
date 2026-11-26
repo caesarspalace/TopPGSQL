@@ -311,6 +311,11 @@ public class FXMLTopPgSqlController implements Initializable, Runnable {
     }
     
      @FXML
+    void handlerconfig(ActionEvent event){
+        mostrarConfig();
+    }
+    
+     @FXML
     void handlerExplain(ActionEvent event){
         PgBases pgBases = baseId.getSelectionModel().getSelectedItem();
         mostrarExplain(pgBases.getNombre(),modelPg);
@@ -415,6 +420,32 @@ public class FXMLTopPgSqlController implements Initializable, Runnable {
         stage.setScene(new Scene(root));
         stage.show();
         controller.showIndexAdvisor(base);
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    }
+    private void mostrarConfig() {
+    try {
+        // Opción A: Usar ruta absoluta desde la raíz de resources / classpath
+        URL fxmlUrl = getClass().getResource("/speco/toppgsql/FXMLProperties.fxml");
+        
+        // Validación de seguridad para detectar si el recurso no existe antes de instanciar
+        if (fxmlUrl == null) {
+            System.err.println("Error: No se encontró FXMLActivityHistory.fxml en /speco/toppgsql/");
+            return;
+        }
+
+        FXMLLoader loader = new FXMLLoader(fxmlUrl);
+        Parent root = loader.load();
+
+        // Opcional: Obtener el controlador si necesitas pasarle datos
+        FXMLPropertiesController controller = loader.getController();
+
+        Stage stage = new Stage();
+        stage.setTitle("Properties Config");
+        stage.setScene(new Scene(root));
+        stage.show();
+        
     } catch (IOException e) {
         e.printStackTrace();
     }

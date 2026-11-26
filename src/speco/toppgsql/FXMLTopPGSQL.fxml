@@ -27,6 +27,7 @@
                         <Button fx:id="explain" onAction="#handlerExplain" prefWidth="100.0" text="Explain" />
                         <Button fx:id="lock" onAction="#handlerLock" prefWidth="100.0" text="Locks" />
                         <Button fx:id="idxadvisor" onAction="#handleridxadvisor" prefWidth="100.0" text="Advisor" />
+                        <Button fx:id="config" onAction="#handlerconfig" prefWidth="100.0" text="Config" />
                      </children>
                   </HBox>
                </children>
